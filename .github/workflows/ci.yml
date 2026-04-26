@@ -35,6 +35,8 @@ jobs:
         run: npx prisma migrate deploy
         env:
           DATABASE_URL: postgresql://docker:docker@localhost:5432/findafriend?schema=public
+          JWT_SECRET: ci-test-secret
+          NODE_ENV: test
 
       - name: Run unit tests
         run: npm test
