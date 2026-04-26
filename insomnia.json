@@ -1,0 +1,121 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-04-26T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_findafriend",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3333",
+        "token": ""
+      }
+    },
+    {
+      "_id": "wrk_findafriend",
+      "_type": "workspace",
+      "name": "FindAFriend API",
+      "description": "Pet adoption system API"
+    },
+    {
+      "_id": "fld_orgs",
+      "_type": "request_group",
+      "parentId": "wrk_findafriend",
+      "name": "ORGs"
+    },
+    {
+      "_id": "fld_pets",
+      "_type": "request_group",
+      "parentId": "wrk_findafriend",
+      "name": "Pets"
+    },
+    {
+      "_id": "req_register_org",
+      "_type": "request",
+      "parentId": "fld_orgs",
+      "name": "Register ORG",
+      "method": "POST",
+      "url": "{{ _.base_url }}/orgs",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Happy Paws\",\n  \"author_name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\",\n  \"whatsapp\": \"+5511999999999\",\n  \"cep\": \"01310-100\",\n  \"state\": \"SP\",\n  \"city\": \"São Paulo\",\n  \"neighborhood\": \"Bela Vista\",\n  \"street\": \"Av. Paulista, 1000\",\n  \"latitude\": -23.5613,\n  \"longitude\": -46.6565\n}"
+      }
+    },
+    {
+      "_id": "req_authenticate_org",
+      "_type": "request",
+      "parentId": "fld_orgs",
+      "name": "Authenticate ORG",
+      "method": "POST",
+      "url": "{{ _.base_url }}/sessions",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "_id": "req_refresh_token",
+      "_type": "request",
+      "parentId": "fld_orgs",
+      "name": "Refresh Token",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/token/refresh",
+      "headers": []
+    },
+    {
+      "_id": "req_create_pet",
+      "_type": "request",
+      "parentId": "fld_pets",
+      "name": "Create Pet",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pets",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ _.token }}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Rex\",\n  \"about\": \"A friendly dog looking for a loving family\",\n  \"age\": \"YOUNG\",\n  \"size\": \"MEDIUM\",\n  \"energy_level\": \"HIGH\",\n  \"independence\": \"LOW\",\n  \"environment\": \"LARGE\",\n  \"photos\": [],\n  \"requirements\": [\"Needs a yard\", \"Daily walks\"]\n}"
+      }
+    },
+    {
+      "_id": "req_fetch_pets_by_city",
+      "_type": "request",
+      "parentId": "fld_pets",
+      "name": "Fetch Pets By City",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pets",
+      "parameters": [
+        { "name": "city", "value": "São Paulo" },
+        { "name": "age", "value": "", "disabled": true },
+        { "name": "size", "value": "", "disabled": true },
+        { "name": "energy_level", "value": "", "disabled": true },
+        { "name": "independence", "value": "", "disabled": true },
+        { "name": "environment", "value": "", "disabled": true },
+        { "name": "page", "value": "1", "disabled": true }
+      ],
+      "headers": []
+    },
+    {
+      "_id": "req_get_pet_by_id",
+      "_type": "request",
+      "parentId": "fld_pets",
+      "name": "Get Pet By Id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pets/:petId",
+      "pathParameters": [
+        { "name": "petId", "value": "" }
+      ],
+      "headers": []
+    }
+  ]
+}
