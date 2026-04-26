@@ -33,6 +33,10 @@ jobs:
 
       - name: Generate Prisma client
         run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://docker:docker@localhost:5432/findafriend?schema=public
+          JWT_SECRET: ci-test-secret
+          NODE_ENV: test
 
       - name: Run Prisma migrations
         run: npx prisma migrate deploy
